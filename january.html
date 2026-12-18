@@ -695,13 +695,13 @@ for (let day = 1; day <= daysInMonth; day++) {
         status = "upcoming";
         cell.classList.add("future");
 
-    } else if (dateKey < firstCollectionDate) {
-        status = "no-music";
-        cell.classList.add("no-music");
-
     } else if (dateKey === todayDate) {
         status = "today";
         cell.classList.add("today");
+
+    } else if (dateKey < firstCollectionDate) {
+        status = "no-music";
+        cell.classList.add("no-music");
 
     } else {
         status = "no-music";
