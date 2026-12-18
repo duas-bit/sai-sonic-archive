@@ -176,8 +176,24 @@ body {
     pointer-events: none;
 }
 
-.explore-button {
+.explore-button,
+.connect-link {
     pointer-events: auto;
+}
+
+.connect-link {
+    margin-top: 12px;
+    color: #1DB954;
+    text-decoration: none;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    letter-spacing: 2px;
+    transition: 0.3s ease;
+}
+
+.connect-link:hover {
+    color: #1ED760;
+    text-shadow: 0 0 12px rgba(29,185,84,.4);
 }
 
 /* Interactive character */
@@ -777,27 +793,31 @@ body {
 
 <a href="#" id="begin-exploration" class="explore-button">► begin exploring</a>
 
+<a href="connect.html" class="connect-link">► connect spotify</a>
+
 </div>
 
 
 <script>
 
 const npcLines = [
-    "The stars are particularly chatty tonight.",
-    "Oh! A visitor. How exciting.",
-    "I wonder what's hiding out there...",
-    "Keep looking up. You never know.",
-    "I've been expecting you. Probably.",
-    "Do you think the stars have favourite songs?",
-    "Just taking a little break from reality.",
-    "The universe is bigger than my to-do list.",
-    "Careful. Curiosity gets you everywhere.",
-    "I saw something move out there. Maybe.",
-    "Welcome to my little corner of the universe.",
-    "I could stare at this sky forever.",
-    "Somewhere out there, another explorer is looking up.",
-    "Don't mind me. I'm on a very important mission.",
-    "Psst... have you started exploring yet?"
+    "Your actions should reflect you humanity, not your obligations.",
+    "Being drunk is great, but helping a friend in need is better.",
+    "Sometimes you need to judge yourself as a koi fish.",
+    "Stepping on an ant will kill an ant, but what? Are you just gonna stop walking?",
+    "Passions have been lost to time... life just gets in the way.",
+    "I guide others to a treasure I cannot possess.",
+    "You can't have two doors open bro, that's a waste of air conditioning.",
+    "It's so cheeky you have to put that ass away.",
+    "At the end of the day, it's up to you to put your own cap on your head.",
+    "Manipulation is the key to a man's heart.",
+    "Women can't thieve.",
+    "I've got my eyes peeled for Muslims. I'm not racist.",
+    "Haters throw around the word monotony like I don't have multiple bitches.",
+    "In the fleeting is the beautiful. ~ Me",
+    "No one squats for the patella synovial fluid.",
+    "Desire is stonger than escape.",
+    "If your interest is not greater than your fear, then it is not in the cards. Shake again."
 ];
 
 let npcIndex = 0;
