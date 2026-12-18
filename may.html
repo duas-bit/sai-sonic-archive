@@ -693,10 +693,10 @@ for (let day = 1; day <= daysInMonth; day++) {
     } else if (dateKey === todayDate) {
         status = "today";
         cell.classList.add("today");
-
+    
     } else {
-        status = "logged";
-        cell.classList.add("completed");
+        status = "no-music";
+        cell.classList.add("no-music");
     }
 
     const phase = getMoonPhase(day);
@@ -733,28 +733,28 @@ async function updateCalendarStatuses() {
         const calendarData = await response.json();
         const statuses = calendarData.statuses || {};
 
-        document.querySelectorAll(".day[data-date]").forEach(cell => {
+        document.querySelectorAll("#calendar .day[data-date]").forEach(cell => {
             const dateKey = cell.dataset.date;
+            const actualStatus = statuses[dateKey];
 
+            // Preserve future dates, today, and dates before collection began.
             if (
-                dateKey > todayDate ||
-                dateKey === todayDate ||
+                cell.classList.contains("future") ||
+                cell.classList.contains("today") ||
                 dateKey < firstCollectionDate
             ) {
                 return;
             }
 
-            const status = statuses[dateKey];
-
             cell.classList.remove("completed", "no-music");
 
-            if (status === "no-music") {
-                cell.classList.add("no-music");
-                cell.title = `${dateKey} — NO MUSIC`;
-
-            } else if (status === "logged") {
+            if (actualStatus === "logged") {
                 cell.classList.add("completed");
                 cell.title = `${dateKey} — LOGGED`;
+
+            } else {
+                cell.classList.add("no-music");
+                cell.title = `${dateKey} — NO MUSIC`;
             }
         });
 
@@ -762,6 +762,8 @@ async function updateCalendarStatuses() {
         console.error("Calendar status:", error);
     }
 }
+
+updateCalendarStatuses();
 
 // Show an already-created playlist.
 function showCreatedPlaylist(url) {
