@@ -704,8 +704,8 @@ for (let day = 1; day <= daysInMonth; day++) {
         cell.classList.add("today");
 
     } else {
-        status = "logged";
-        cell.classList.add("completed");
+        status = "no-music";
+        cell.classList.add("no-music");
     }
 
     const phase = getMoonPhase(day);
@@ -729,8 +729,8 @@ for (let day = 1; day <= daysInMonth; day++) {
 }
 
 // Load actual listening statuses in the background.
-async function updateCalendarStatuses() {
 
+async function updateCalendarStatuses() {
     try {
         const response = await fetch(
             `${API_URL}?action=monthlyCalendar&year=${year}&month=${month + 1}`
@@ -744,11 +744,10 @@ async function updateCalendarStatuses() {
         const statuses = calendarData.statuses || {};
 
         document.querySelectorAll("#calendar .day[data-date]").forEach(cell => {
-
             const dateKey = cell.dataset.date;
             const actualStatus = statuses[dateKey];
 
-            // Never override future dates, today, or pre-collection dates.
+            // Preserve future dates, today, and dates before collection began.
             if (
                 cell.classList.contains("future") ||
                 cell.classList.contains("today") ||
@@ -759,16 +758,13 @@ async function updateCalendarStatuses() {
 
             cell.classList.remove("completed", "no-music");
 
-            if (actualStatus === "no-music") {
-                cell.classList.add("no-music");
-                cell.title = `${dateKey} — NO MUSIC`;
-
-            } else if (actualStatus === "logged") {
+            if (actualStatus === "logged") {
                 cell.classList.add("completed");
                 cell.title = `${dateKey} — LOGGED`;
 
             } else {
-                cell.classList.add("completed");
+                cell.classList.add("no-music");
+                cell.title = `${dateKey} — NO MUSIC`;
             }
         });
 
