@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect Spotify | Sai's Sonic Archive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: #080B19;
+    color: #F2D99A;
+    text-align: center;
+}
+
+.container {
+    max-width: 600px;
+}
+
+h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(17px, 4vw, 25px);
+    line-height: 2;
+    text-shadow: 0 0 18px rgba(242,217,154,.35);
+}
+
+p {
+    font-family: 'VT323', monospace;
+    font-size: 25px;
+    line-height: 1.4;
+    color: #D4CBE8;
+}
+
+.connect-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 22px;
+    color: #080B19;
+    background: #F2D99A;
+    text-decoration: none;
+    font-family: 'VT323', monospace;
+    font-size: 25px;
+    letter-spacing: 2px;
+    transition: .25s ease;
+}
+
+.connect-button:hover {
+    background: #B7A9D5;
+    box-shadow: 0 0 22px rgba(183,169,213,.4);
+}
+
+.back-link {
+    display: block;
+    margin-top: 35px;
+    color: #B7A9D5;
+    text-decoration: none;
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CONNECT YOUR SPOTIFY</h1>
+
+    <p>
+        Your listening journey starts here.
+        Connect your Spotify account to begin
+        collecting your musical history.
+    </p>
+
+    <a
+        class="connect-button"
+        href="https://script.google.com/macros/s/AKfycbxI95i1hTsaWaKL7iqPVRcgdKD8xMX6Ts6QzPFVN7QK0AOearGBkH3ssUJmPgqQMd4_xg/exec?action=connect"
+    >
+        ► SIGN IN WITH SPOTIFY
+    </a>
+
+    <a href="index.html" class="back-link">
+        ← BACK TO HOME
+    </a>
+
+</div>
+
+</body>
+</html>
