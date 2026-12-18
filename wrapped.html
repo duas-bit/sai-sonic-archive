@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dua's Sonic Archive | 2027 Wrapped</title>
+<title>Sai's Sonic Archive | 2027 Wrapped</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 
 <style>
@@ -585,7 +585,7 @@ footer {
 
 <main>
 <header>
-    <div class="eyebrow">✦ DUA'S SONIC ARCHIVE ✦</div>
+    <div class="eyebrow">✦ SAI'S SONIC ARCHIVE ✦</div>
     <h1 id="page-title">WRAPPED</h1>
     <p id="page-subtitle">A year in music holds a lifetime of memories.</p>
 </header>
@@ -687,14 +687,14 @@ const requestedYear = Number(params.get("year"));
 
 const year = Number.isInteger(requestedYear) &&
              requestedYear >= 2026 &&
-             requestedYear <= 2100
+             requestedYear <= 2200
     ? requestedYear
     : Number(getCalgaryDate().slice(0, 4));
 
 document.getElementById("page-title").textContent =
     year + " WRAPPED";
 
-document.title = `Dua's Sonic Archive | ${year} Wrapped`;
+document.title = `Sai's Sonic Archive | ${year} Wrapped`;
 
 document.getElementById("page-subtitle").textContent =
     `A year in music holds a lifetime of memories`;
@@ -1152,7 +1152,7 @@ async function loadAnnualRecap() {
     const unlockDate = `${year}-12-31`;
 
     // Validate the requested recap year.
-    if (!Number.isInteger(year) || year < 2026 || year > 2100) {
+    if (!Number.isInteger(year) || year < 2026 || year > 2200) {
         document.getElementById("loading").hidden = true;
         document.getElementById("error").hidden = false;
         document.getElementById("error").textContent =
