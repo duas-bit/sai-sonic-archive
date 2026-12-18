@@ -690,8 +690,8 @@ for (let day = 1; day <= daysInMonth; day++) {
         cell.classList.add("today");
 
     } else {
-        status = "logged";
-        cell.classList.add("completed");
+        status = "no-music";
+        cell.classList.add("no-music");
     }
 
     const phase = getMoonPhase(day);
@@ -728,33 +728,33 @@ async function updateCalendarStatuses() {
         const calendarData = await response.json();
         const statuses = calendarData.statuses || {};
 
-        document.querySelectorAll(".day[data-date]").forEach(cell => {
+        document.querySelectorAll("#calendar .day[data-date]").forEach(cell => {
             const dateKey = cell.dataset.date;
+            const actualStatus = statuses[dateKey];
 
+            // Preserve future dates, today, and dates before collection began.
             if (
-                dateKey > todayDate ||
-                dateKey < firstCollectionDate ||
-                dateKey === todayDate
+                cell.classList.contains("future") ||
+                cell.classList.contains("today") ||
+                dateKey < firstCollectionDate
             ) {
                 return;
             }
 
-            const status = statuses[dateKey];
-
             cell.classList.remove("completed", "no-music");
 
-            if (status === "no-music") {
-                cell.classList.add("no-music");
-                cell.title = `${dateKey} — NO MUSIC`;
-
-            } else if (status === "logged") {
+            if (actualStatus === "logged") {
                 cell.classList.add("completed");
                 cell.title = `${dateKey} — LOGGED`;
+
+            } else {
+                cell.classList.add("no-music");
+                cell.title = `${dateKey} — NO MUSIC`;
             }
         });
 
     } catch (error) {
-        console.error("Calendar statuses:", error);
+        console.error("Calendar status:", error);
     }
 }
 
